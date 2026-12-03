@@ -20,10 +20,18 @@
 <meta name="theme-color" content="#121212">
 <style>
 html,body{margin:0;height:100%;background:#121212}
-iframe{display:block;border:0;width:100%;height:100%}
+iframe{display:block;border:0;width:100%;height:100%;opacity:0;transition:opacity .3s}
+iframe.ready{opacity:1}
+#ld{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#ddd;font:16px/1.5 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;text-align:center;padding:0 16px}
+#ld .sp{width:38px;height:38px;border:4px solid #333;border-top-color:#1ed760;border-radius:50%;animation:r 1s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+#ld small{color:#999}
+#ld a{color:#1ed760;display:none}
 </style>
 </head>
 <body>
-<iframe src="https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec" title="Find your Audio Twin" allow="clipboard-write; web-share"></iframe>
+<div id="ld"><div class="sp"></div><div>載入中，第一次大約要 10 秒…<br><small>Loading, may take ~10 seconds</small></div><a id="direct" href="https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec" target="_top">還是沒出來？點這裡直接開 / Open directly</a></div>
+<iframe id="app" onload="this.classList.add('ready');document.getElementById('ld').style.display='none'" src="https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec" title="Find your Audio Twin" allow="clipboard-write"></iframe>
+<script>setTimeout(function(){document.getElementById('direct').style.display='inline'},15000)</script>
 </body>
 </html>
