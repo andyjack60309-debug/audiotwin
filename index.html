@@ -31,7 +31,12 @@ iframe.ready{opacity:1}
 </head>
 <body>
 <div id="ld"><div class="sp"></div><div>載入中，第一次大約要 10 秒…<br><small>Loading, may take ~10 seconds</small></div><a id="direct" href="https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec" target="_top">還是沒出來？點這裡直接開 / Open directly</a></div>
-<iframe id="app" onload="this.classList.add('ready');document.getElementById('ld').style.display='none'" src="https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec" title="Find your Audio Twin" allow="clipboard-write"></iframe>
-<script>setTimeout(function(){document.getElementById('direct').style.display='inline'},15000)</script>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbzRvgxll-s9opCcejyw81qdjbk2Qc524I2xV2JNjxa8gDQLSpX9Xf0CVucOFe_Dvppn6g/exec" title="Find your Audio Twin" allow="clipboard-write"></iframe>
+<script>
+function show(){document.getElementById('app').classList.add('ready');document.getElementById('ld').style.display='none'}
+window.addEventListener('message',function(e){if(e.data==='audiotwin-ready')show()});
+setTimeout(function(){document.getElementById('direct').style.display='inline'},15000);
+setTimeout(show,40000);
+</script>
 </body>
 </html>
