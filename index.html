@@ -85,6 +85,8 @@ label.opt input,label.opt select{border:1px dashed #4a4a4a;background:#161616}
 .tag.o{border:1px solid #555;color:var(--mute);font-weight:500}
 .fixhint{display:block;font-size:12px;color:var(--mute);margin-top:3px}
 .fix{display:block;font-size:12px;color:var(--lime);min-height:0;margin-top:3px}
+a.wbtn{display:inline-flex;align-items:center;gap:8px;background:#1ed760;color:#111;font-weight:700;text-decoration:none;border-radius:999px;padding:10px 18px;margin-top:6px}
+.wcard{border-color:#1ed760}
 details.help{margin:0 0 12px;font-size:14px;color:var(--mute);background:#1d2410;border:1px solid var(--lime);border-radius:10px;padding:10px 12px}
 details.help summary{cursor:pointer;color:var(--lime);font-weight:700;font-size:15px}
 details.help ul{margin:8px 0 2px;padding-left:20px}
@@ -129,6 +131,11 @@ details.help a{color:var(--lime)}
 
 <div id="tab-form">
 <form id="f" autocomplete="off">
+  <section class="card wcard">
+    <h2 data-i="wT"></h2>
+    <p class="hint" data-i="wH"></p>
+    <a class="wbtn" href="https://www.spotify.com/wrapped/" target="_blank" rel="noopener" data-i="wBtn"></a>
+  </section>
   <section class="card">
     <h2 data-i="s1"></h2>
     <p class="hint" data-i="s1h"></p>
@@ -139,7 +146,7 @@ details.help a{color:var(--lime)}
       <li data-i="helpUnsure"></li>
     </ul></details>
     <div class="grid">
-      <label class="req"><span data-i="myCity"></span><input id="my_city" name="my_city" class="nm" placeholder="London" required></label>
+      <label class="req"><span data-i="myCity"></span><input id="my_city" name="my_city" class="nm" list="cities" placeholder="London" required></label>
       <label class="req"><span data-i="myCountry"></span><input id="my_country" name="my_country" class="ctry" list="countries" placeholder="United Kingdom" required></label>
       <label class="req"><span data-i="age"></span><input id="my_age" name="my_age" class="dg" inputmode="numeric" placeholder="27" required></label>
       <label class="req"><span data-i="sign"></span><select id="my_sign" name="my_sign" class="signs" required></select></label>
@@ -151,7 +158,7 @@ details.help a{color:var(--lime)}
     <h2 data-i="s2"></h2>
     <p class="hint" data-i="s2h"></p>
     <div class="grid">
-      <label class="req"><span data-i="twCity"></span><input id="tw_city" name="tw_city" class="nm" placeholder="Seoul" required></label>
+      <label class="req"><span data-i="twCity"></span><input id="tw_city" name="tw_city" class="nm" list="cities" placeholder="Seoul" required></label>
       <label class="req"><span data-i="twCountry"></span><input id="tw_country" name="tw_country" class="ctry" list="countries" placeholder="South Korea" required></label>
       <label class="req"><span data-i="age"></span><input id="tw_age" name="tw_age" class="dg" inputmode="numeric" placeholder="29" required></label>
       <label class="req"><span data-i="sign"></span><select id="tw_sign" name="tw_sign" class="signs" required></select></label>
@@ -174,6 +181,7 @@ details.help a{color:var(--lime)}
 
   <section class="card">
     <h2 data-i="s4"></h2>
+    <p class="hint" data-i="s4h"></p>
     <div class="grid">
       <label class="opt"><span data-i="top1"></span><input id="top1" name="top1" class="nm" placeholder="The Weeknd"></label>
       <label class="opt"><span data-i="top2"></span><input id="top2" name="top2" class="nm" placeholder="SZA"></label>
@@ -227,7 +235,7 @@ details.help a{color:var(--lime)}
 <footer data-i="foot"></footer>
 </div>
 
-<datalist id="countries"></datalist>
+<datalist id="countries"></datalist><datalist id="cities"></datalist>
 
 <script>
 {
@@ -262,12 +270,13 @@ const T = {
     pv4:'We never ask for your Spotify or Instagram login. Your PIN is stored as a salted hash, not as plain text. Do not reuse a real password as your PIN.',
     pv5:'Delete anytime: open "My results", enter your Instagram and PIN, and press delete. Your row is removed right away.',
     pv6:'Instagram ownership is not verified, so only DM matches you are comfortable with. This site is not affiliated with Spotify.',
-    s2:'2. Your twin (copy from Spotify)', s2h:'The "Your audio twin is close to..." page.',
+    s2:'2. Your twin (copy from Spotify)', s2h:'In Wrapped: the Audio Twin cards, near the end (after Top Artists). The "Your audio twin is close to..." page.',
     twCity:'Twin\'s city', twCountry:'Twin\'s country',
-    s3:'3. How you\'re connected', s3h:'You both see the same page, so this is the strongest clue. Example:',
+    s3:'3. How you\'re connected', s3h:'The next Audio Twin page. You both see the same page, so this is the strongest clue. Example:',
     linkA:'hop from (artist 1)', linkB:'to (artist 2)', sharedN:'How many top artists are the same', plays:'Both played it more than ... times',
     song:'Song you both replayed', artist:'Artist',
-    s4:'4. Your top (optional, for the charts)', top1:'Top artist #1', top2:'Top artist #2', topSong:'Top song #1',
+    s4:'4. Your top (optional, for the charts)', s4h:'From your Top Artists and Top Songs cards.',
+    wT:'Open your Wrapped first', wH:'In the Spotify app: the Wrapped banner at the top of Home, or search "2026 Wrapped". Your Audio Twin cards are near the end, after Top Artists. Tip: screenshot those pages. What you type here is saved on this device, so you can switch apps and come back.', wBtn:'Open my Wrapped ↗', top1:'Top artist #1', top2:'Top artist #2', topSong:'Top song #1',
     s5:'5. Contact', s5h:'Your Instagram is only shown to people who match you at 75% or more. The PIN lets you check results or edit later, so remember it.',
     email:'Email for new-match alerts', emailH:'We email you once if someone new matches you at 90% or more. Otherwise, use the calendar reminder to check back. Never shown to anyone.',
     ig:'Your Instagram', igShort:'Instagram', pin:'Choose a PIN (4–8 digits)',
@@ -308,12 +317,13 @@ const T = {
     pv4:'我們不會要你的 Spotify 或 IG 帳號密碼。PIN 加鹽雜湊後才儲存，不存明碼；請不要拿真正的密碼當 PIN。',
     pv5:'隨時可以刪除：到「查我的結果」輸入 IG 和 PIN，按刪除，資料會立刻移除。',
     pv6:'IG 帳號無法驗證是否本人，私訊前請自己判斷。本站與 Spotify 無關。',
-    s2:'2. 你的 Twin（照 Spotify 畫面抄）', s2h:'「Your audio twin is close to…」那一頁。',
+    s2:'2. 你的 Twin（照 Spotify 畫面抄）', s2h:'在 Wrapped 的 Audio Twin 卡片，靠近最後（Top Artists 之後）。「Your audio twin is close to…」那一頁。',
     twCity:'Twin 的城市', twCountry:'Twin 的國家',
-    s3:'3. How you\'re connected', s3h:'這一頁雙方看到的內容一樣，是配對最準的線索。例：',
+    s3:'3. How you\'re connected', s3h:'Audio Twin 的下一頁。這一頁雙方看到的內容一樣，是配對最準的線索。例：',
     linkA:'hop from（藝人 1）', linkB:'to（藝人 2）', sharedN:'幾位 top artists 相同', plays:'都重播超過幾次',
     song:'你們都重播的歌', artist:'歌手',
-    s4:'4. 你的 Top（選填，用在排行榜）', top1:'Top 1 藝人', top2:'Top 2 藝人', topSong:'Top 1 歌曲',
+    s4:'4. 你的 Top（選填，用在排行榜）', s4h:'在 Top Artists 和 Top Songs 卡片。',
+    wT:'先打開你的 Wrapped', wH:'在 Spotify App 首頁最上面的 Wrapped 橫幅，或搜尋「2026 Wrapped」。Audio Twin 卡片在靠近最後、Top Artists 之後。小技巧：先把那幾頁截圖。這裡填的內容會自動存在這台裝置上，切去別的 App 再回來也不會不見。', wBtn:'打開我的 Wrapped ↗', top1:'Top 1 藝人', top2:'Top 2 藝人', topSong:'Top 1 歌曲',
     s5:'5. 聯絡方式', s5h:'IG 只會顯示給配對分數很高（75% 以上）的人。PIN 用來之後查結果或修改，請自己記住。',
     email:'Email（有新配對時通知你）', emailH:'有人和你配對到 90% 以上時寄一封信通知你；其他時候請用行事曆提醒自己回來看。不會給任何人看到。',
     ig:'你的 IG 帳號', igShort:'IG 帳號', pin:'自訂 PIN（4–8 位數字）',
@@ -357,12 +367,13 @@ T.es = Object.assign({}, T.en, {
     pv4:'Nunca pedimos tu contraseña de Spotify ni de Instagram. Tu PIN se guarda cifrado (hash con sal), no en texto plano. No uses una contraseña real como PIN.',
     pv5:'Bórralo cuando quieras: abre "Mis resultados", pon tu Instagram y PIN y pulsa borrar. Tu fila se elimina al instante.',
     pv6:'No verificamos que el Instagram sea tuyo, así que escribe solo a los matches con los que te sientas cómodo. Este sitio no está afiliado a Spotify.',
-    s2:'2. Tu twin (cópialo de Spotify)', s2h:'La página "Tu audio twin está cerca de...".',
+    s2:'2. Tu twin (cópialo de Spotify)', s2h:'En Wrapped: las tarjetas de Audio Twin, casi al final (después de Top Artists). La página "Tu audio twin está cerca de...".',
     twCity:'Ciudad de tu twin', twCountry:'País de tu twin',
-    s3:'3. Cómo están conectados', s3h:'Los dos ven la misma página, así que es la pista más fuerte. Ejemplo:',
+    s3:'3. Cómo están conectados', s3h:'La siguiente página de Audio Twin. Los dos ven la misma página, así que es la pista más fuerte. Ejemplo:',
     linkA:'de (artista 1)', linkB:'a (artista 2)', sharedN:'Cuántos artistas top coinciden', plays:'Ambos la escucharon más de ... veces',
     song:'Canción que ambos repitieron', artist:'Artista',
-    s4:'4. Tu top (opcional, para los rankings)', top1:'Artista top #1', top2:'Artista top #2', topSong:'Canción top #1',
+    s4:'4. Tu top (opcional, para los rankings)', s4h:'De tus tarjetas Top Artists y Top Songs.',
+    wT:'Primero abre tu Wrapped', wH:'En la app de Spotify: el banner de Wrapped arriba en Inicio, o busca "2026 Wrapped". Tus tarjetas de Audio Twin están casi al final, después de Top Artists. Consejo: haz capturas de esas páginas. Lo que escribas aquí se guarda en este dispositivo, así que puedes cambiar de app y volver.', wBtn:'Abrir mi Wrapped ↗', top1:'Artista top #1', top2:'Artista top #2', topSong:'Canción top #1',
     s5:'5. Contacto', s5h:'Tu Instagram solo se muestra a quien coincida contigo al 75% o más. El PIN te permite ver resultados o editar luego, así que recuérdalo.',
     email:'Email para avisos de nuevos matches', emailH:'Te escribimos una vez si alguien nuevo coincide contigo al 90% o más. Si no, usa el recordatorio del calendario. Nadie más lo ve.',
     ig:'Tu Instagram', igShort:'Instagram', pin:'Elige un PIN (4–8 dígitos)',
@@ -430,6 +441,7 @@ function applyLang(){
 }
 document.querySelectorAll('.lang button').forEach(b => b.onclick = () => { lang = b.dataset.lang; try{ localStorage.setItem('at_lang2', lang); }catch(e){} applyLang(); });
 $('#countries').innerHTML = COUNTRIES.map(c=>`<option value="${c}">`).join('');
+$('#cities').innerHTML = 'Taipei,New Taipei,Taichung,Kaohsiung,Tainan,Taoyuan,Hsinchu,Hong Kong,Macau,Tokyo,Osaka,Kyoto,Yokohama,Nagoya,Fukuoka,Sapporo,Seoul,Busan,Incheon,Shanghai,Beijing,Shenzhen,Guangzhou,Singapore,Kuala Lumpur,Bangkok,Manila,Quezon City,Jakarta,Surabaya,Ho Chi Minh City,Hanoi,Mumbai,Delhi,Bangalore,Sydney,Melbourne,Brisbane,Perth,Auckland,London,Manchester,Birmingham,Glasgow,Dublin,Paris,Lyon,Berlin,Hamburg,Munich,Amsterdam,Rotterdam,Brussels,Madrid,Barcelona,Valencia,Seville,Lisbon,Porto,Rome,Milan,Naples,Vienna,Zurich,Stockholm,Oslo,Copenhagen,Helsinki,Warsaw,Prague,Budapest,Athens,Istanbul,Dubai,Cairo,Lagos,Johannesburg,Cape Town,New York,Los Angeles,Chicago,Houston,San Francisco,Seattle,Boston,Miami,Atlanta,Dallas,Toronto,Vancouver,Montreal,Mexico City,Guadalajara,Monterrey,Bogotá,Medellín,Lima,Santiago,Buenos Aires,Córdoba,São Paulo,Rio de Janeiro,Caracas,Quito,Montevideo'.split(',').map(c=>`<option value="${c}">`).join('');
 
 // 贊助連結（PayPal.me、Ko-fi 等都可以）：有了之後貼在這裡，按鈕就會出現
 const COFFEE_URL = '';
@@ -615,6 +627,15 @@ function fill(d, ig, pin){
   $('#ig').value = ig; $('#pin').value = pin || '';
 }
 
+
+// 草稿自動保存：切去 Spotify 再回來不會不見（PIN 不存）
+const DRAFT_KEY = 'at_draft';
+function saveDraft(){ try{ const d={}; document.querySelectorAll('#f input,#f select').forEach(i=>{ if(i.name && i.name!=='pin' && i.value) d[i.name]=i.value; }); localStorage.setItem(DRAFT_KEY, JSON.stringify(d)); }catch(e){} }
+function restoreDraft(){ try{ const d = JSON.parse(localStorage.getItem(DRAFT_KEY)||'{}'); Object.keys(d).forEach(k=>{ const i=document.querySelector('#f [name="'+k+'"]'); if(i && !i.value) i.value=d[k]; }); }catch(e){} }
+$('#f').addEventListener('input', saveDraft);
+$('#f').addEventListener('change', saveDraft);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) saveDraft(); });
+
 $('#f').addEventListener('submit', async ev=>{
   ev.preventDefault();
   document.querySelectorAll('#f input').forEach(i => { i.value = tidy(i); });
@@ -669,6 +690,7 @@ async function loadBoard(){
 }
 
 applyLang();
+restoreDraft();
 }
 </script>
 </body>
